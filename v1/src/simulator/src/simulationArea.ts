@@ -53,15 +53,16 @@ const simulationArea: SimulationArea = {
     simulationArea.changeClockTime(simulationArea.timePeriod);
     this.mouseDown = false;
   },
-  changeClockTime(t: number) {
-    if (t < 50) {
+  changeClockTime(t: number | string | null) {
+    const timePeriod = Number(t);
+    if (!Number.isFinite(timePeriod) || timePeriod < 50) {
       return;
     }
     if (simulationArea.ClockInterval != null) {
       clearInterval(simulationArea.ClockInterval);
     }
-    simulationArea.timePeriod = t;
-    simulationArea.ClockInterval = setInterval(clockTick, t);
+    simulationArea.timePeriod = timePeriod;
+    simulationArea.ClockInterval = setInterval(clockTick, timePeriod);
   },
   clear() {
     if (!this.context) {

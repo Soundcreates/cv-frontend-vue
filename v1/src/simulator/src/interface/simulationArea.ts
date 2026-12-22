@@ -48,6 +48,6 @@ export interface SimulationArea {
   touch: boolean;
   timer: () => void;
   setup: () => void;
-  changeClockTime: (t: number) => void;
+  changeClockTime: (t: number | string | null) => void;
   clear: () => void;
 }
